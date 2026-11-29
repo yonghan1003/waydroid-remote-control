@@ -20,6 +20,7 @@ The goal of this project is to provide a clean, simple remote with large buttons
 - **No app installation required** — Works through a web browser
 
 ## Screenshots
+<img width="485" height="670" alt="image" src="https://github.com/user-attachments/assets/a7da0c90-c5a4-4b30-a46c-3af3515bc5d9" />
 
 <!-- Add your remote screenshot here -->
 <!-- ![Waydroid TV Remote](screenshots/remote.png) -->
@@ -60,7 +61,7 @@ The web interface sends button commands to the Python server. The server then ex
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/waydroid-tv-remote.git
+git clone https://github.com/yonghan1003/waydroid-tv-remote.git
 ```
 
 Enter the project directory:
