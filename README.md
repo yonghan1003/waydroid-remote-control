@@ -108,7 +108,7 @@ The terminal should display an address similar to:
 
 ```text
 Waydroid TV Remote
-Open on your iPhone: http://192.168.0.60:8765
+Open on your iPhone: http://<your-server-ip>:8765
 ```
 
 Keep the server running.
@@ -124,7 +124,7 @@ On your iPhone or another device:
 Example:
 
 ```text
-http://192.168.0.60:8765
+http://<your-server-ip>:8765
 ```
 
 You should now see the remote control interface.
