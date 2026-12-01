@@ -20,7 +20,8 @@ The goal of this project is to provide a clean, simple remote with large buttons
 - **No app installation required** — Works through a web browser
 
 ## Screenshots
-<img width="485" height="670" alt="image" src="https://github.com/user-attachments/assets/a7da0c90-c5a4-4b30-a46c-3af3515bc5d9" />
+
+<img width="405" height="835" alt="image" src="https://github.com/user-attachments/assets/fbbdfaa0-4c95-4d1e-8831-b37dc23acbc9" />
 
 <!-- Add your remote screenshot here -->
 <!-- ![Waydroid TV Remote](screenshots/remote.png) -->
