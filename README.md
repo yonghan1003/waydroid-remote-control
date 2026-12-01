@@ -204,6 +204,41 @@ systemctl --user restart waydroid-tv-remote.service
 
 **Note:** This example uses `sudo` to run the Python server with root privileges. Configure a restricted sudoers rule for the exact server command if you want passwordless automatic startup. Protect the project files from modification by untrusted users.
 
+## Start Waydroid Automatically at Boot (Optional)
+
+The remote needs Waydroid running. To have Android start by itself when the computer boots:
+
+### 1. Make sure the container starts at boot
+
+```bash
+sudo systemctl enable waydroid-container
+```
+
+### 2. Log in automatically
+
+In GNOME, go to **Settings → System → Users**, unlock, and turn on **Automatic Login**.
+
+(On the SDDM login screen, use **System Settings → Login Screen → Behavior**.)
+
+### 3. Start Waydroid at login
+
+If you're on a Wayland session (Ubuntu or Plasma Wayland):
+
+```bash
+mkdir -p ~/.config/autostart
+cat > ~/.config/autostart/waydroid.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Waydroid
+Exec=sh -c "waydroid session start & sleep 20; waydroid show-full-ui"
+EOF
+```
+4. Test it
+
+Reboot with sudo reboot. After the automatic login, Android should appear within about a minute. If it doesn't, run ~/waydroid-start.sh (or the Exec line) by hand in a terminal to see the error.
+
+Your TV remote service already waits for waydroid-container, so it will come up at boot as well.
+
 ## Troubleshooting
 
 ### Remote page cannot load
