@@ -3,152 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#141a22">
 <title>Waydroid TV Remote</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0b1220;--surface:#131f30;--surface-2:#1b2a3e;--line:#2b3d54;
-  --text:#f5f8fc;--muted:#a9b8ca;--blue:#8bc5ff;
-  --green:#42d6a0;--orange:#ffb66e;--shadow:0 12px 28px #0005;
+  --desk:#141a22;--desk-lift:#222e3d;
+  --shell-top:#333a45;--shell-bot:#22282f;
+  --key-top:#434c58;--key-bot:#323a44;--key-hi:#566170;
+  --ivory:#f3eee1;--ivory-deep:#d6cdb8;--ink:#1d2229;
+  --text:#eef1f5;--muted:#9eabba;
+  --led-on:#5ee0c4;--led-wait:#f0b35c;--focus:#bfe3ff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{
-  margin:0;padding:calc(8px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom));
-  background:radial-gradient(ellipse at 50% -18%,#294566 0%,#14243a 35%,var(--bg) 72%);
-  color:var(--text);font:16px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  margin:0;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 50% 0%,var(--desk-lift) 0%,var(--desk) 70%);
+  color:var(--text);
+  font:16px/1.25 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
 }
-main{width:min(100%,440px);height:100%;height:100dvh;max-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(7px,1.2dvh,12px);min-height:0}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 5px;flex:0 0 auto}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#8bc5ff,#477fb8);color:#0b1a2b;box-shadow:0 7px 18px #4e9be344;flex:0 0 auto}
-.brand-mark svg{width:25px;height:25px}
-h1{font-size:clamp(18px,2.5vh,22px);line-height:1.1;margin:0;font-weight:780;letter-spacing:-.4px}
-.subtitle{font-size:12px;color:var(--muted);margin-top:4px}
-.status{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);background:#111c2b;border-radius:999px;color:var(--muted);font-size:11px;white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:50%;background:#e6ad62;box-shadow:0 0 0 3px #e6ad621c}
-.dot.ok{background:var(--green);box-shadow:0 0 0 3px #42d6a01c}
-.panel{background:linear-gradient(160deg,#18273aee,#111c2bed);border:1px solid #31445c;border-radius:22px;padding:clamp(9px,1.4vh,13px);box-shadow:var(--shadow);flex:0 0 auto;min-width:0}
-.nav-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;flex:0 0 auto}
-h2{font-size:11px;letter-spacing:1.35px;text-transform:uppercase;color:#b5c5d8;margin:0;font-weight:750}
-.hint{font-size:10px;color:#8295ab}
-.dpad{width:min(100%,min(43dvh,390px));aspect-ratio:1;margin:auto;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:clamp(7px,1.4vh,12px);flex:0 1 auto;min-height:0}
 button{
-  border:1px solid #ffffff12;color:var(--text);font:inherit;font-weight:750;
-  background:linear-gradient(150deg,#354a64,#23354b);cursor:pointer;
-  box-shadow:inset 0 1px #ffffff18,0 5px 12px #0004;
+  border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;cursor:pointer;
   touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  transition:transform .09s ease,filter .09s ease,box-shadow .09s ease;
   -webkit-appearance:none;appearance:none;outline:none;
+  transition:transform .09s ease,background .09s ease,box-shadow .09s ease;
 }
-button:focus-visible{outline:3px solid #b9ddff;outline-offset:3px}
-button:active,.pressed{filter:brightness(1.25);transform:scale(.96);box-shadow:inset 0 1px #ffffff25,0 2px 6px #0005}
-.dir{border-radius:20px;font-size:clamp(31px,5vh,45px);display:grid;place-items:center}
-.blank{visibility:hidden;pointer-events:none}
-.ok{border-radius:50%;background:linear-gradient(145deg,#b5e0ff,#5da5e8);color:#10243a;border:1px solid #d5ecff66;font-size:clamp(23px,3.4vh,31px);box-shadow:0 7px 20px #4d9de955,inset 0 1px #fff9}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:clamp(8px,1.3vh,12px);flex:0 0 auto}
-.action-btn{min-height:clamp(50px,8vh,66px);border-radius:17px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:clamp(17px,2.4vh,20px)}
-.action-btn svg{width:21px;height:21px;flex:0 0 auto}
-.back-btn{background:linear-gradient(145deg,#ffc17e,#d9823f);color:#2b190b;border-color:#ffdaa866}
-.home-btn{background:linear-gradient(145deg,#64e4b5,#239b79);color:#06271d;border-color:#9affd666}
-.bottom-row{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(7px,1.2vh,11px);flex:0 0 auto}
-.vol-panel,.media-panel{padding:10px}
-.vol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-.vol button,.media button{min-height:clamp(44px,6.5vh,54px);border-radius:14px;font-size:17px}
-.vol .mute{font-size:12px;letter-spacing:.3px;background:linear-gradient(145deg,#34475e,#26384e)}
-.media button{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;background:linear-gradient(145deg,#34475e,#26384e)}
-.media svg{width:19px;height:19px}
-#message{display:none;flex:0 0 auto;text-align:center;font-size:12px;color:#ffca92;padding:2px 5px}
-@media(max-height:680px){
-  main{gap:6px}.brand-mark{width:36px;height:36px;border-radius:12px}
-  .panel{padding:8px}.dpad{width:min(100%,min(37dvh,330px));gap:7px}
-  .actions{margin-top:7px}.action-btn{min-height:46px}
-  .vol-panel,.media-panel{padding:7px}.vol button,.media button{min-height:40px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Remote body */
+.remote{
+  width:min(100%,380px);height:100%;max-height:820px;margin:0 auto;min-height:0;
+  display:flex;flex-direction:column;gap:clamp(10px,1.8dvh,18px);
+  padding:clamp(14px,2.2dvh,22px) clamp(14px,4.5vw,24px) clamp(18px,3dvh,28px);
+  border-radius:46px;
+  background:linear-gradient(170deg,var(--shell-top),var(--shell-bot));
+  border:1px solid #ffffff0f;
+  box-shadow:inset 0 1px 0 #ffffff22,inset 0 -3px 8px #0006,0 30px 60px -24px #000c;
 }
-@media(max-height:570px){
-  main{gap:4px}.brand-mark{width:31px;height:31px}.brand-mark svg{width:20px}
-  .subtitle{display:none}.status{padding:6px 8px}
-  .dpad{width:min(100%,min(32dvh,270px));gap:5px}.dir{border-radius:14px}
-  .actions{margin-top:5px}.action-btn{min-height:39px}
-  .panel{padding:6px}.section-head{margin-bottom:4px}
-  .bottom-row{gap:5px}.vol button,.media button{min-height:35px}
+
+/* Status light */
+.status{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--muted);flex:0 0 auto;min-height:18px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--led-wait);box-shadow:0 0 7px 1px #f0b35c66;transition:background .3s,box-shadow .3s}
+.dot.live{background:var(--led-on);box-shadow:0 0 9px 2px #5ee0c488}
+
+/* D-pad ring */
+.pad{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ring{
+  position:relative;width:min(100%,43dvh,330px);aspect-ratio:1;border-radius:50%;overflow:hidden;flex:0 1 auto;
+  background:radial-gradient(circle at 50% 30%,#4c5663,#2b323b 72%);
+  box-shadow:inset 0 2px 0 #ffffff26,inset 0 -8px 16px #0006,0 12px 24px #0006;
 }
-@media(prefers-reduced-motion:reduce){button{transition:none}}
+.ring::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(45deg,transparent calc(50% - 1px),#00000070 calc(50% - 1px),#00000070 calc(50% + 1px),transparent calc(50% + 1px)),
+    linear-gradient(-45deg,transparent calc(50% - 1px),#00000070 calc(50% - 1px),#00000070 calc(50% + 1px),transparent calc(50% + 1px));
+}
+.wedge{position:absolute;inset:0;display:flex;color:var(--text);border-radius:0}
+.wedge svg{width:clamp(24px,6.2dvh,38px);height:clamp(24px,6.2dvh,38px);stroke-width:2.8}
+.wedge.up{clip-path:polygon(0 0,100% 0,50% 50%);align-items:flex-start;justify-content:center;padding-top:9%}
+.wedge.down{clip-path:polygon(0 100%,100% 100%,50% 50%);align-items:flex-end;justify-content:center;padding-bottom:9%}
+.wedge.left{clip-path:polygon(0 0,0 100%,50% 50%);align-items:center;justify-content:flex-start;padding-left:9%}
+.wedge.right{clip-path:polygon(100% 0,100% 100%,50% 50%);align-items:center;justify-content:flex-end;padding-right:9%}
+.wedge.up svg{transform:rotate(0)}
+.wedge.right svg{transform:rotate(90deg)}
+.wedge.down svg{transform:rotate(180deg)}
+.wedge.left svg{transform:rotate(-90deg)}
+.wedge.pressed,.wedge:active{background:#ffffff1f}
+.wedge:focus-visible{background:#ffffff26}
+
+/* Center OK key */
+.key-ok{
+  position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;z-index:2;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 40% 28%,var(--ivory),var(--ivory-deep));
+  color:var(--ink);font-size:clamp(20px,3.4dvh,28px);font-weight:750;
+  box-shadow:0 0 0 5px #0000003d,0 10px 18px #0008,inset 0 2px 0 #fff;
+}
+.key-ok.pressed,.key-ok:active{transform:translate(-50%,-50%) scale(.95);background:radial-gradient(circle at 40% 28%,#e2dccb,#c2b9a3);box-shadow:0 0 0 5px #0000003d,0 4px 8px #0008,inset 0 2px 4px #0003}
+.key-ok:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+
+/* Round-rect keys */
+.row{display:grid;gap:clamp(8px,1.4dvh,12px);flex:0 0 auto}
+.row.two{grid-template-columns:1fr 1fr}
+.row.vol{grid-template-columns:1.7fr 1fr}
+.key{
+  min-height:clamp(48px,7.4dvh,60px);border-radius:999px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15px;font-weight:650;color:var(--text);
+  background:linear-gradient(180deg,var(--key-top),var(--key-bot));
+  box-shadow:inset 0 1px 0 #ffffff2a,0 6px 12px #0005;
+}
+.key svg{width:21px;height:21px}
+.key.pressed,.key:active{background:var(--key-hi);transform:translateY(1px) scale(.98);box-shadow:inset 0 2px 6px #0007}
+.key:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* Volume segmented pill */
+.volume{
+  display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,var(--key-top),var(--key-bot));
+  box-shadow:inset 0 1px 0 #ffffff2a,0 6px 12px #0005;
+}
+.volume button{min-height:clamp(48px,7.4dvh,60px);display:grid;place-items:center;color:var(--text)}
+.volume button+button{border-left:1px solid #0000004d}
+.volume svg{width:22px;height:22px}
+.volume button.pressed,.volume button:active{background:#ffffff1f}
+.volume button:focus-visible{outline:3px solid var(--focus);outline-offset:-4px}
+
+#message{display:none;flex:0 0 auto;text-align:center;font-size:12px;color:var(--led-wait)}
+
+@media(max-height:620px){
+  .hint{display:none}
+  .remote{border-radius:36px;gap:8px}
+  .key,.volume button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){button,.dot{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h.01M16 9h.01M8 15h8"/></svg>
-      </div>
-      <div><h1>Waydroid Remote</h1><div class="subtitle">Your Android TV controller</div></div>
-    </div>
-    <div class="status" role="status" aria-live="polite"><i class="dot" id="dot"></i><span id="status">Checking…</span></div>
-  </header>
+<main class="remote">
+  <div class="status" role="status" aria-live="polite"><i class="dot" id="dot"></i><span id="status">Checking…</span></div>
 
-  <section class="panel nav-panel" aria-label="Navigation controls">
-    <div class="section-head"><h2>Navigation</h2><span class="hint">Tap or hold OK</span></div>
-    <div class="dpad">
-      <button class="dir blank" aria-hidden="true" tabindex="-1"></button>
-      <button class="dir" data-key="up" aria-label="Up">▲</button>
-      <button class="dir blank" aria-hidden="true" tabindex="-1"></button>
-      <button class="dir" data-key="left" aria-label="Left">◀</button>
-      <button class="ok" data-key="ok" aria-label="OK, tap to select or hold for options">OK</button>
-      <button class="dir" data-key="right" aria-label="Right">▶</button>
-      <button class="dir blank" aria-hidden="true" tabindex="-1"></button>
-      <button class="dir" data-key="down" aria-label="Down">▼</button>
-      <button class="dir blank" aria-hidden="true" tabindex="-1"></button>
+  <section class="pad" aria-label="Navigation">
+    <div class="ring">
+      <button class="wedge up" data-key="up" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button class="wedge right" data-key="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button class="wedge down" data-key="down" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button class="wedge left" data-key="left" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button class="key-ok" data-key="ok" aria-label="OK, tap to select or hold for options">OK</button>
     </div>
-    <div class="actions">
-      <button class="action-btn back-btn" data-key="back" aria-label="Back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-1"/></svg>Back
-      </button>
-      <button class="action-btn home-btn" data-key="home" aria-label="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg>Home
-      </button>
-    </div>
+    <div class="hint">Tap OK to select, hold for options</div>
   </section>
 
-  <div class="bottom-row">
-    <section class="panel vol-panel" aria-label="Volume controls">
-      <div class="section-head"><h2>Volume</h2></div>
-      <div class="vol">
-        <button data-key="volume_down" aria-label="Volume down">−</button>
-        <button class="mute" data-key="mute" aria-label="Mute">Mute</button>
-        <button data-key="volume_up" aria-label="Volume up">＋</button>
-      </div>
-    </section>
-    <section class="panel media-panel" aria-label="Media controls">
-      <div class="section-head"><h2>Media</h2></div>
-      <div class="media"><button data-key="play_pause" aria-label="Play or pause">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/><path d="M4 5v14"/></svg>Play / Pause
-      </button></div>
-    </section>
+  <div class="row two">
+    <button class="key" data-key="back" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-1"/></svg>Back
+    </button>
+    <button class="key" data-key="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg>Home
+    </button>
   </div>
+
+  <div class="row vol">
+    <div class="volume" role="group" aria-label="Volume">
+      <button data-key="volume_down" aria-label="Volume down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+      <button data-key="mute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg></button>
+      <button data-key="volume_up" aria-label="Volume up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+    </div>
+    <button class="key" data-key="play_pause" id="pp" aria-label="Play">
+      <svg id="ppIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><span id="ppLabel">Play</span>
+    </button>
+  </div>
+
   <div id="message" role="alert"></div>
 </main>
 <script>
 const message=document.getElementById('message');
 let audioContext=null;
-function clickSound(kind='light'){
+function getCtx(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return null;
+  if(!audioContext)audioContext=new AudioCtx();
+  return audioContext;
+}
+function unlockAudio(){
   try{
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx)return;
-    audioContext=audioContext||new AudioCtx();
-    if(audioContext.state==='suspended')audioContext.resume();
-    const osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
-    osc.type='sine';osc.frequency.setValueAtTime(kind==='strong'?880:660,now);
-    osc.frequency.exponentialRampToValueAtTime(kind==='strong'?620:480,now+.045);
-    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.11,now+.006);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+.065);
-    osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.07);
+    const ctx=getCtx();if(!ctx)return;
+    if(ctx.state!=='running'){
+      ctx.resume();
+      const src=ctx.createBufferSource();
+      src.buffer=ctx.createBuffer(1,1,22050);
+      src.connect(ctx.destination);src.start(0);
+    }
   }catch(e){}
 }
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+function clickSound(kind='light'){
+  try{
+    const ctx=getCtx();if(!ctx)return;
+    const play=()=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
+      const strong=kind==='strong';
+      osc.type='triangle';
+      osc.frequency.setValueAtTime(strong?920:700,now);
+      osc.frequency.exponentialRampToValueAtTime(strong?560:420,now+.07);
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(strong?.5:.35,now+.008);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+.11);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now);osc.stop(now+.12);
+    };
+    if(ctx.state==='running')play();
+    else ctx.resume().then(play).catch(()=>{});
+  }catch(e){}
+}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
 async function post(url,data){
   try{
     const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
@@ -156,12 +209,23 @@ async function post(url,data){
     message.textContent='';message.style.display='none';
   }catch(e){message.textContent='Remote error: '+e.message;message.style.display='block';}
 }
+let playing=false;
+function togglePlayUI(){
+  playing=!playing;
+  document.getElementById('ppIcon').innerHTML=playing
+    ?'<rect fill="currentColor" x="6" y="5" width="4.5" height="14" rx="1.2"/><rect fill="currentColor" x="13.5" y="5" width="4.5" height="14" rx="1.2"/>'
+    :'<path fill="currentColor" d="M8 5v14l11-7z"/>';
+  const label=playing?'Pause':'Play';
+  document.getElementById('ppLabel').textContent=label;
+  document.getElementById('pp').setAttribute('aria-label',label);
+}
 function sendAction(key){
-  clickSound(key==='ok'?'strong':'light');
+  clickSound(key==='ok'?'strong':'light');buzz(key==='ok'?14:8);
   post('/api/action',{key});
+  if(key==='play_pause')togglePlayUI();
 }
 function sendLongPress(key){
-  clickSound('strong');
+  clickSound('strong');buzz(22);
   post('/api/longpress',{key});
 }
 document.querySelectorAll('[data-key]').forEach(b=>{
@@ -205,9 +269,9 @@ document.querySelectorAll('[data-key]').forEach(b=>{
 async function status(){
   try{
     const r=await fetch('/api/status');const j=await r.json();
-    document.getElementById('dot').classList.toggle('ok',j.connected);
+    document.getElementById('dot').classList.toggle('live',j.connected);
     document.getElementById('status').textContent=j.connected?'Connected':'Not ready';
-  }catch(e){document.getElementById('status').textContent='Server offline';document.getElementById('dot').classList.remove('ok');}
+  }catch(e){document.getElementById('status').textContent='Server offline';document.getElementById('dot').classList.remove('live');}
 }
 status();setInterval(status,5000);
 </script>
