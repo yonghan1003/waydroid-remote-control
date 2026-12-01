@@ -156,13 +156,14 @@ Some Android TV applications may not support long-press actions.
 
 ## Automatic Startup (Optional)
 
-You can configure the remote server to start automatically when you log in or when your Linux user service starts.
+You can configure the remote server to start automatically when the computer boots, before anyone logs in.
 
-For a systemd user service, create:
+The server needs root privileges to run Waydroid shell commands, so the simplest method is a systemd **system** service. It runs as root, so no `sudo` or sudoers rule is needed.
+
+Create the service file:
 
 ```bash
-mkdir -p ~/.config/systemd/user
-nano ~/.config/systemd/user/waydroid-tv-remote.service
+sudo nano /etc/systemd/system/waydroid-tv-remote.service
 ```
 
 Add the following configuration. Replace `YOUR-USERNAME` with your Linux username and update the project path if necessary.
@@ -180,29 +181,42 @@ RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
-
 ```
 
-Enable the service:
+Save with **Ctrl+O**, **Enter**, then exit with **Ctrl+X**.
+
+Enable and start the service:
 
 ```bash
-systemctl --user daemon-reload
-systemctl --user enable --now waydroid-tv-remote.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now waydroid-tv-remote.service
 ```
 
 Check its status:
 
 ```bash
-systemctl --user status waydroid-tv-remote.service
+systemctl status waydroid-tv-remote.service
 ```
+
+You should see `Active: active (running)`.
+
+### Reboot test
+
+```bash
+sudo reboot
+```
+
+Then run the same status command again. It should be running without you doing anything.
+
+One thing to watch: the script runs `waydroid shell`, which needs the Waydroid session to be up. If the service starts before Android has booted, the remote page may show "not ready" for a minute, and it will work once Android is running.
 
 Restart it after updating the project:
 
 ```bash
-systemctl --user restart waydroid-tv-remote.service
+sudo systemctl restart waydroid-tv-remote.service
 ```
 
-**Note:** This example uses `sudo` to run the Python server with root privileges. Configure a restricted sudoers rule for the exact server command if you want passwordless automatic startup. Protect the project files from modification by untrusted users.
+**Note:** The service runs as root, so protect the project files from modification by untrusted users. The Waydroid session must also be running for the remote to control Android.
 
 ## Start Waydroid Automatically at Boot (Optional)
 
@@ -233,11 +247,6 @@ Name=Waydroid
 Exec=sh -c "waydroid session start & sleep 20; waydroid show-full-ui"
 EOF
 ```
-4. Test it
-
-Reboot with sudo reboot. After the automatic login, Android should appear within about a minute. If it doesn't, run ~/waydroid-start.sh (or the Exec line) by hand in a terminal to see the error.
-
-Your TV remote service already waits for waydroid-container, so it will come up at boot as well.
 
 ## Troubleshooting
 
@@ -288,7 +297,7 @@ Some applications do not implement a long-press action for the selected item.
 If using systemd:
 
 ```bash
-journalctl --user -u waydroid-tv-remote.service -f
+journalctl -u waydroid-tv-remote.service -f
 ```
 
 ## Project Structure
