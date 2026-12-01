@@ -173,8 +173,8 @@ Description=Waydroid TV Remote
 After=network.target waydroid-container.service
 
 [Service]
-ExecStart=/usr/bin/python3 /home/user/Documents/Waydroid-Remote/server.py
-WorkingDirectory=/home/user/Documents/Waydroid-Remote
+ExecStart=/usr/bin/python3 /home/YOUR-USERNAME/Documents/Waydroid-Remote/server.py
+WorkingDirectory=/home/YOUR-USERNAME/Documents/Waydroid-Remote
 Restart=on-failure
 RestartSec=5
 
