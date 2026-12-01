@@ -170,16 +170,17 @@ Add the following configuration. Replace `YOUR-USERNAME` with your Linux usernam
 ```ini
 [Unit]
 Description=Waydroid TV Remote
+After=network.target waydroid-container.service
 
 [Service]
-Type=simple
-ExecStart=/usr/bin/sudo /usr/bin/python3 /home/YOUR-USERNAME/Projects/waydroid-tv-remote/server.py
-WorkingDirectory=/home/YOUR-USERNAME/Projects/waydroid-tv-remote
+ExecStart=/usr/bin/python3 /home/user/Documents/Waydroid-Remote/server.py
+WorkingDirectory=/home/user/Documents/Waydroid-Remote
 Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=default.target
+WantedBy=multi-user.target
+
 ```
 
 Enable the service:
